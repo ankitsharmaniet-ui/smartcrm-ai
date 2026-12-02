@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\TaskController;
 use App\Http\Controllers\Api\LeadController;
 use App\Http\Controllers\Api\UserController;
+use App\Http\Controllers\Api\ActivityController;
 
 
 Route::post('/register', [AuthController::class, 'register']);
@@ -29,11 +30,16 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/leads/{id}', [LeadController::class, 'update']);
     Route::delete('/leads/{id}', [LeadController::class, 'destroy']);
 
+    // Lead Activity Timeline
+    Route::get('/leads/{leadId}/activities', [ActivityController::class, 'index']);
+    Route::post('/leads/{leadId}/activities', [ActivityController::class, 'store']);
+
     // Users 
     Route::get('/users', [UserController::class, 'index']);
 
     Route::get('/user', function (Request $request) {
         return $request->user();
+  
     });
     Route::get('/me', function (Request $request) {
         return response()->json([

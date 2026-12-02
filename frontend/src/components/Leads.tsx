@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
+
 import {
   ArrowUpRight,
   Trash2,
@@ -20,6 +21,7 @@ import {
   LogOut,
   Pencil,
   Plus,
+  Eye,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
@@ -593,6 +595,15 @@ function Leads() {
                                 onClick={() => handleDelete(lead.id)}
                               >
                                 <Trash2 size={16} />
+                              </button>
+
+                              <button
+                                type="button"
+                                className="edit-task-btn"
+                                title="View lead details"
+                                onClick={() => navigate(`/leads/${lead.id}`)}
+                              >
+                                <Eye size={16} />
                               </button>
                             </div>
                           </td>

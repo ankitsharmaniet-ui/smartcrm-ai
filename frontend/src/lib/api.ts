@@ -469,3 +469,118 @@ export async function getUsers(token: string): Promise<{
   return result;
 }
 
+// ===============================
+// LEAD DETAILS & ACTIVITY APIs
+// ===============================
+
+// Get single lead details
+export const getLeadById = async (token: string, id: number) => {
+  const response = await fetch(`${API_URL}/leads/${id}`, {
+    headers: {
+      Accept: "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Unable to fetch lead details");
+  }
+
+  return result as LeadResponse;
+};
+
+// Activity interface
+export interface LeadActivity {
+  id: number;
+  organization_id: number;
+  created_by: number | null;
+  lead_id: number;
+  type: "note" | "call" | "meeting" | "follow_up" | "email";
+  subject: string;
+  description: string | null;
+  activity_at: string;
+  created_at: string;
+  creator?: {
+    id: number;
+    name: string;
+  } | null;
+}
+
+// Activity list response
+export interface ActivityListResponse {
+  status: boolean;
+  message: string;
+  data: {
+    data: LeadActivity[];
+    current_page: number;
+    last_page: number;
+    total: number;
+  };
+}
+
+// Activity create response
+export interface ActivityResponse {
+  status: boolean;
+  message: string;
+  data: LeadActivity;
+}
+
+// Get lead activity history
+export const getLeadActivities = async (
+  token: string,
+  leadId: number
+) => {
+  const response = await fetch(
+    `${API_URL}/leads/${leadId}/activities`,
+    {
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Unable to fetch activities");
+  }
+
+  return result as ActivityListResponse;
+};
+
+// Add activity to lead
+export const createLeadActivity = async (
+  token: string,
+  leadId: number,
+  data: {
+    type: LeadActivity["type"];
+    subject: string;
+    description?: string;
+    activity_at?: string;
+  }
+) => {
+  const response = await fetch(
+    `${API_URL}/leads/${leadId}/activities`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(data),
+    }
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Unable to add activity");
+  }
+
+  return result as ActivityResponse;
+};
+

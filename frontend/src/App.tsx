@@ -2,6 +2,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Tasks from "./components/Tasks";
 import Leads from "./components/Leads";
+import LeadDetails from "./components/LeadDetails";
 import { registerUser, loginUser, logoutUser, getCurrentUser, getDashboardData, createTask,updateTask   } from "./lib/api";
 import {
   BrowserRouter,
@@ -1024,6 +1025,14 @@ function App() {
           <Route path="/leads" element={
               <ProtectedRoute>
                 <Leads />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/leads/:id"
+            element={
+              <ProtectedRoute>
+                <LeadDetails />
               </ProtectedRoute>
             }
           />
