@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\TaskController;
 use App\Http\Controllers\Api\LeadController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\ActivityController;
+use App\Http\Controllers\Api\CustomerController;
 
 
 Route::post('/register', [AuthController::class, 'register']);
@@ -34,6 +35,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/leads/{leadId}/activities', [ActivityController::class, 'index']);
     Route::post('/leads/{leadId}/activities', [ActivityController::class, 'store']);
 
+    Route::get('/customers/{customerId}/activities',[ActivityController::class, 'customerIndex']);
+    Route::post('/customers/{customerId}/activities',[ActivityController::class, 'customerStore']);
+
     // Users 
     Route::get('/users', [UserController::class, 'index']);
 
@@ -47,4 +51,7 @@ Route::middleware('auth:sanctum')->group(function () {
             'user' => $request->user()
         ]);
     });
+    
+    // Customer Management
+    Route::apiResource('customers', CustomerController::class);
 });

@@ -584,3 +584,269 @@ export const createLeadActivity = async (
   return result as ActivityResponse;
 };
 
+
+// ===============================
+// CUSTOMER MANAGEMENT APIs
+// ===============================
+
+export interface Customer {
+  id: number;
+  organization_id: number;
+  assigned_to: number | null;
+  first_name: string;
+  last_name: string | null;
+  company: string | null;
+  email: string | null;
+  phone: string | null;
+  website: string | null;
+  address: string | null;
+  status: string;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+  assigned_user?: {
+    id: number;
+    name: string;
+    email: string;
+  } | null;
+}
+
+export interface CustomerInput {
+  first_name: string;
+  last_name?: string;
+  company?: string;
+  email?: string;
+  phone?: string;
+  website?: string;
+  address?: string;
+  status?: string;
+  notes?: string;
+  assigned_to?: number | null;
+}
+
+export interface CustomerResponse {
+  status: boolean;
+  message: string;
+  data: Customer;
+}
+
+export interface CustomerListResponse {
+  status: boolean;
+  message: string;
+  data: {
+    data: Customer[];
+    current_page: number;
+    last_page: number;
+    total: number;
+  };
+}
+
+// Get customers with search and filters
+export const getCustomers = async (
+  token: string,
+  filters?: {
+    search?: string;
+    status?: string;
+    assigned_to?: number;
+    page?: number;
+  }
+) => {
+  const params = new URLSearchParams();
+
+  Object.entries(filters || {}).forEach(([key, value]) => {
+    if (value !== undefined && value !== "") {
+      params.append(key, String(value));
+    }
+  });
+
+  const query = params.toString();
+  const url = `${API_URL}/customers${query ? `?${query}` : ""}`;
+
+  const response = await fetch(url, {
+    headers: {
+      Accept: "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Unable to fetch customers");
+  }
+
+  return result as CustomerListResponse;
+};
+
+// Get single customer
+export const getCustomerById = async (
+  token: string,
+  id: number
+) => {
+  const response = await fetch(`${API_URL}/customers/${id}`, {
+    headers: {
+      Accept: "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Unable to fetch customer details");
+  }
+
+  return result as CustomerResponse;
+};
+
+// Create customer
+export const createCustomer = async (
+  token: string,
+  data: CustomerInput
+) => {
+  const response = await fetch(`${API_URL}/customers`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(data),
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Unable to create customer");
+  }
+
+  return result as CustomerResponse;
+};
+
+// Update customer
+export const updateCustomer = async (
+  token: string,
+  id: number,
+  data: Partial<CustomerInput>
+) => {
+  const response = await fetch(`${API_URL}/customers/${id}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(data),
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Unable to update customer");
+  }
+
+  return result as CustomerResponse;
+};
+
+// Delete customer
+export const deleteCustomer = async (
+  token: string,
+  id: number
+) => {
+  const response = await fetch(`${API_URL}/customers/${id}`, {
+    method: "DELETE",
+    headers: {
+      Accept: "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Unable to delete customer");
+  }
+
+  return result;
+};
+
+export interface CustomerActivity {
+  id: number;
+  organization_id: number;
+  customer_id: number | null;
+  created_by: number | null;
+  type: "note" | "call" | "meeting" | "follow_up" | "email";
+  subject: string;
+  description: string | null;
+  activity_at: string;
+  created_at: string;
+  creator?: {
+    id: number;
+    name: string;
+  } | null;
+}
+
+export interface CustomerActivityResponse {
+  status: boolean;
+  message: string;
+  data: {
+    data: CustomerActivity[];
+    current_page: number;
+    last_page: number;
+    total: number;
+  };
+}
+
+export const getCustomerActivities = async (
+  token: string,
+  customerId: number
+) => {
+  const response = await fetch(
+    `${API_URL}/customers/${customerId}/activities`,
+    {
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Unable to fetch customer activities");
+  }
+
+  return result as CustomerActivityResponse;
+};
+
+export const createCustomerActivity = async (
+  token: string,
+  customerId: number,
+  data: {
+    type: CustomerActivity["type"];
+    subject: string;
+    description?: string;
+  }
+) => {
+  const response = await fetch(
+    `${API_URL}/customers/${customerId}/activities`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(data),
+    }
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Unable to add customer activity");
+  }
+
+  return result;
+};

@@ -3,6 +3,8 @@ import { useEffect, useState, type ReactNode } from "react";
 import Tasks from "./components/Tasks";
 import Leads from "./components/Leads";
 import LeadDetails from "./components/LeadDetails";
+import Customers from "./components/Customers";
+import CustomerDetails from "./components/CustomerDetails";
 import { registerUser, loginUser, logoutUser, getCurrentUser, getDashboardData, createTask,updateTask   } from "./lib/api";
 import {
   BrowserRouter,
@@ -1036,6 +1038,22 @@ function App() {
               </ProtectedRoute>
             }
           />
+          <Route
+          path="/customers"
+          element={
+            <ProtectedRoute>
+              <Customers />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/customers/:id"
+          element={
+            <ProtectedRoute>
+              <CustomerDetails />
+            </ProtectedRoute>
+          }
+        />
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </BrowserRouter>
