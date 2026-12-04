@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
+import { menuItems } from "../constants/navigation";
 import {
   ArrowUpRight,
   CheckCircle,
@@ -152,13 +153,13 @@ function Tasks() {
       alert("Unable to complete task.");
     }
   };
-  const menuItems = [
-    { label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
-    { label: "Leads", icon: Users, path: "/leads" },
-    { label: "Customers", icon: UserRound, path: "/customers" },
-    { label: "Tasks", icon: CheckSquare, path: "/tasks" },
-    { label: "Reports", icon: BarChart3, path: "/reports" },
-    ];
+  // const menuItems = [
+  //   { label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
+  //   { label: "Leads", icon: Users, path: "/leads" },
+  //   { label: "Customers", icon: UserRound, path: "/customers" },
+  //   { label: "Tasks", icon: CheckSquare, path: "/tasks" },
+  //   { label: "Reports", icon: BarChart3, path: "/reports" },
+  //   ];
 
   const handleDelete = async (taskId: number) => {
     if (!window.confirm("Are you sure you want to delete this task?")) {

@@ -5,6 +5,8 @@ import Leads from "./components/Leads";
 import LeadDetails from "./components/LeadDetails";
 import Customers from "./components/Customers";
 import CustomerDetails from "./components/CustomerDetails";
+import Contacts from "./components/Contacts";
+import { menuItems } from "./constants/navigation";
 import { registerUser, loginUser, logoutUser, getCurrentUser, getDashboardData, createTask,updateTask   } from "./lib/api";
 import {
   BrowserRouter,
@@ -315,40 +317,52 @@ function Register() {
 
 
 function Sidebar({ close, onLogout }: { close: () => void; onLogout: () => void }) {
-  const menuItems = [
-    { label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
-    { label: "Leads", icon: Users, path: "/leads" },
-    { label: "Customers", icon: UserRound, path: "/customers" },
-    { label: "Tasks", icon: CheckSquare, path: "/tasks" },
-    { label: "Reports", icon: BarChart3, path: "/reports" },
-  ];
-
   return (
     <aside className="sidebar">
       <div className="sidebar-brand">
-        <div className="brand-icon"><Sparkles size={21} /></div>
+        <div className="brand-icon">
+          <Sparkles size={21} />
+        </div>
         <span>SmartCRM <small>AI</small></span>
-        <button className="close-menu" onClick={close}><X /></button>
+        <button className="close-menu" onClick={close}>
+          <X />
+        </button>
       </div>
 
       <div className="workspace">
         <div className="workspace-avatar">S</div>
-        <div><strong>Smart Solutions</strong><small>Free workspace</small></div>
+        <div>
+          <strong>Smart Solutions</strong>
+          <small>Free workspace</small>
+        </div>
         <MoreHorizontal size={19} />
       </div>
 
       <p className="menu-heading">WORKSPACE</p>
+
       <nav className="side-nav">
-        {menuItems.map(item => (
-          <Link key={item.label} to={item.path} onClick={close} className={item.label === "Dashboard" ? "active" : ""}>
-            <item.icon size={19} /> {item.label}
+        {menuItems.map((item) => (
+          <Link
+            key={item.label}
+            to={item.path}
+            onClick={close}
+            className={
+              window.location.pathname === item.path ? "active" : ""
+            }
+          >
+            <item.icon size={19} />
+            {item.label}
           </Link>
         ))}
       </nav>
 
       <p className="menu-heading settings-heading">PREFERENCES</p>
+
       <nav className="side-nav">
-        <Link to="/settings" onClick={close}><Settings size={19} /> Settings</Link>
+        <Link to="/settings" onClick={close}>
+          <Settings size={19} />
+          Settings
+        </Link>
       </nav>
 
       <div className="sidebar-bottom">
@@ -356,27 +370,31 @@ function Sidebar({ close, onLogout }: { close: () => void; onLogout: () => void 
           <Sparkles size={20} />
           <strong>Unlock AI features</strong>
           <p>Work smarter with AI-powered insights.</p>
-          <button>Explore features <ArrowUpRight size={14} /></button>
+          <button>
+            Explore features <ArrowUpRight size={14} />
+          </button>
         </div>
+
         <div className="profile-row">
-  <div className="profile-avatar">AS</div>
-  <div>
-    <strong>Admin User</strong>
-    <small>admin@smartcrm.com</small>
-  </div>
-  <button
-    type="button"
-    onClick={onLogout}
-    title="Logout"
-    className="logout-btn"
-  >
-    <LogOut size={18} />
-  </button>
-</div>
+          <div className="profile-avatar">AS</div>
+          <div>
+            <strong>Admin User</strong>
+            <small>admin@smartcrm.com</small>
+          </div>
+          <button
+            type="button"
+            onClick={onLogout}
+            title="Logout"
+            className="logout-btn"
+          >
+            <LogOut size={18} />
+          </button>
+        </div>
       </div>
     </aside>
   );
 }
+
 
 function Dashboard() {
   const navigate = useNavigate();
@@ -1054,6 +1072,14 @@ function App() {
             </ProtectedRoute>
           }
         />
+        <Route
+            path="/contacts"
+            element={
+              <ProtectedRoute>
+                <Contacts />
+              </ProtectedRoute>
+            }
+          />
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </BrowserRouter>

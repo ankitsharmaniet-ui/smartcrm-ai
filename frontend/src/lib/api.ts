@@ -850,3 +850,198 @@ export const createCustomerActivity = async (
 
   return result;
 };
+
+
+// ===============================
+// CONTACT MANAGEMENT APIs
+// ===============================
+
+export interface Contact {
+  id: number;
+  organization_id: number;
+  customer_id: number;
+  assigned_to: number | null;
+  first_name: string;
+  last_name: string | null;
+  email: string | null;
+  phone: string | null;
+  job_title: string | null;
+  department: string | null;
+  is_primary: boolean;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+
+  customer?: {
+    id: number;
+    first_name: string;
+    last_name: string | null;
+    company: string | null;
+  } | null;
+
+  assigned_user?: {
+    id: number;
+    name: string;
+    email: string;
+  } | null;
+}
+
+export interface ContactInput {
+  customer_id: number;
+  assigned_to?: number | null;
+  first_name: string;
+  last_name?: string;
+  email?: string;
+  phone?: string;
+  job_title?: string;
+  department?: string;
+  is_primary?: boolean;
+  notes?: string;
+}
+
+export interface ContactResponse {
+  status: boolean;
+  message: string;
+  data: Contact;
+}
+
+export interface ContactListResponse {
+  status: boolean;
+  message: string;
+  data: {
+    data: Contact[];
+    current_page: number;
+    last_page: number;
+    total: number;
+  };
+}
+
+// Get contacts with filters
+export const getContacts = async (
+  token: string,
+  filters?: {
+    search?: string;
+    customer_id?: number;
+    assigned_to?: number;
+    is_primary?: boolean;
+    page?: number;
+  }
+) => {
+  const params = new URLSearchParams();
+
+  Object.entries(filters || {}).forEach(([key, value]) => {
+    if (value !== undefined && value !== "") {
+      params.append(key, String(value));
+    }
+  });
+
+  const query = params.toString();
+  const url = `${API_URL}/contacts${query ? `?${query}` : ""}`;
+
+  const response = await fetch(url, {
+    headers: {
+      Accept: "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Unable to fetch contacts");
+  }
+
+  return result as ContactListResponse;
+};
+
+// Get single contact
+export const getContactById = async (
+  token: string,
+  id: number
+) => {
+  const response = await fetch(`${API_URL}/contacts/${id}`, {
+    headers: {
+      Accept: "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Unable to fetch contact");
+  }
+
+  return result as ContactResponse;
+};
+
+// Create contact
+export const createContact = async (
+  token: string,
+  data: ContactInput
+) => {
+  const response = await fetch(`${API_URL}/contacts`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(data),
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Unable to create contact");
+  }
+
+  return result as ContactResponse;
+};
+
+// Update contact
+export const updateContact = async (
+  token: string,
+  id: number,
+  data: Partial<ContactInput>
+) => {
+  const response = await fetch(`${API_URL}/contacts/${id}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(data),
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Unable to update contact");
+  }
+
+  return result as ContactResponse;
+};
+
+// Delete contact
+export const deleteContact = async (
+  token: string,
+  id: number
+) => {
+  const response = await fetch(`${API_URL}/contacts/${id}`, {
+    method: "DELETE",
+    headers: {
+      Accept: "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Unable to delete contact");
+  }
+
+  return result;
+};

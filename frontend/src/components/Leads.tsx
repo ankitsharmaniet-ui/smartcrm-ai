@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
-
+import { menuItems } from "../constants/navigation";
 import {
   ArrowUpRight,
   Trash2,
@@ -301,13 +301,13 @@ function Leads() {
     loadLeads(page, search, statusFilter, sourceFilter);
   };
 
-  const menuItems = [
-    { label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
-    { label: "Leads", icon: Users, path: "/leads" },
-    { label: "Customers", icon: UserRound, path: "/customers" },
-    { label: "Tasks", icon: CheckSquare, path: "/tasks" },
-    { label: "Reports", icon: BarChart3, path: "/reports" },
-  ];
+  // const menuItems = [
+  //   { label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
+  //   { label: "Leads", icon: Users, path: "/leads" },
+  //   { label: "Customers", icon: UserRound, path: "/customers" },
+  //   { label: "Tasks", icon: CheckSquare, path: "/tasks" },
+  //   { label: "Reports", icon: BarChart3, path: "/reports" },
+  // ];
 
   const formatStatus = (status: string) =>
     status.replace("_", " ").replace(/\b\w/g, (c) => c.toUpperCase());

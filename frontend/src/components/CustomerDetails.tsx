@@ -6,7 +6,7 @@ import {
   useLocation,
   Link,
 } from "react-router-dom";
-
+import { menuItems } from "../constants/navigation";
 import {
   Sparkles,
   LayoutDashboard,
@@ -74,13 +74,15 @@ function CustomerDetails() {
   const [subject, setSubject] = useState("");
   const [description, setDescription] = useState("");
 
-  const menuItems = [
-    { label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
-    { label: "Leads", icon: Users, path: "/leads" },
-    { label: "Customers", icon: UserRound, path: "/customers" },
-    { label: "Tasks", icon: CheckSquare, path: "/tasks" },
-    { label: "Reports", icon: BarChart3, path: "/reports" },
-  ];
+
+  // const menuItems = [
+  //   { label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
+  //   { label: "Leads", icon: Users, path: "/leads" },
+  //   { label: "Customers", icon: UserRound, path: "/customers" },
+  //   { label: "Contacts", icon: Users, path: "/contacts" },
+  //   { label: "Tasks", icon: CheckSquare, path: "/tasks" },
+  //   { label: "Reports", icon: BarChart3, path: "/reports" },
+  // ];
 
   const handleLogout = () => {
     sessionStorage.removeItem("auth_token");

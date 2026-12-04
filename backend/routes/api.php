@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\LeadController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\ActivityController;
 use App\Http\Controllers\Api\CustomerController;
+use App\Http\Controllers\Api\ContactController;
 
 
 Route::post('/register', [AuthController::class, 'register']);
@@ -54,4 +55,7 @@ Route::middleware('auth:sanctum')->group(function () {
     
     // Customer Management
     Route::apiResource('customers', CustomerController::class);
+    
+    // Contact Management
+    Route::apiResource('contacts', ContactController::class);
 });
