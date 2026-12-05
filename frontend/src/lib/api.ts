@@ -1045,3 +1045,189 @@ export const deleteContact = async (
 
   return result;
 };
+
+
+ 
+// ===============================
+// ACTIVITY MANAGEMENT APIs
+// ===============================
+
+export interface Activity {
+  id: number;
+  organization_id: number;
+  created_by: number | null;
+  lead_id: number | null;
+  customer_id: number | null;
+  contact_id: number | null;
+  task_id: number | null;
+  type: "note" | "call" | "meeting" | "follow_up" | "email";
+  subject: string;
+  description: string | null;
+  activity_at: string;
+  created_at: string;
+  creator?: {
+    id: number;
+    name: string;
+  } | null;
+  lead?: {
+    id: number;
+    first_name: string;
+    last_name: string | null;
+    company: string | null;
+  } | null;
+  customer?: {
+    id: number;
+    first_name: string;
+    last_name: string | null;
+    company: string | null;
+  } | null;
+  contact?: {
+    id: number;
+    first_name: string;
+    last_name: string | null;
+  } | null;
+  task?: {
+    id: number;
+    title: string;
+  } | null;
+}
+
+export interface ActivityInput {
+  type: Activity["type"];
+  subject: string;
+  description?: string;
+  activity_at?: string;
+  lead_id?: number | null;
+  customer_id?: number | null;
+  contact_id?: number | null;
+  task_id?: number | null;
+}
+
+export interface AllActivityListResponse  {
+  status: boolean;
+  message: string;
+  data: {
+    data: Activity[];
+    current_page: number;
+    last_page: number;
+    total: number;
+  };
+}
+
+export interface AllActivityResponse {
+  status: boolean;
+  message: string;
+  data: Activity;
+}
+
+// Get all activities with filters
+export const getActivities = async (
+  token: string,
+  filters?: {
+    search?: string;
+    type?: string;
+    from_date?: string;
+    to_date?: string;
+    created_by?: number;
+    page?: number;
+  }
+) => {
+  const params = new URLSearchParams();
+
+  Object.entries(filters || {}).forEach(([key, value]) => {
+    if (value !== undefined && value !== "") {
+      params.append(key, String(value));
+    }
+  });
+
+  const query = params.toString();
+
+  const response = await fetch(
+    `${API_URL}/activities${query ? `?${query}` : ""}`,
+    {
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Unable to fetch activities");
+  }
+
+  return result as AllActivityListResponse;
+};
+
+// Create activity
+export const createActivity = async (
+  token: string,
+  data: ActivityInput
+) => {
+  const response = await fetch(`${API_URL}/activities`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(data),
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Unable to create activity");
+  }
+
+  return result as AllActivityResponse;
+};
+
+// Update activity
+export const updateActivity = async (
+  token: string,
+  id: number,
+  data: Partial<ActivityInput>
+) => {
+  const response = await fetch(`${API_URL}/activities/${id}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(data),
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Unable to update activity");
+  }
+
+  return result as AllActivityResponse;
+};
+
+// Delete activity
+export const deleteActivity = async (
+  token: string,
+  id: number
+) => {
+  const response = await fetch(`${API_URL}/activities/${id}`, {
+    method: "DELETE",
+    headers: {
+      Accept: "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Unable to delete activity");
+  }
+
+  return result;
+};

@@ -7,6 +7,7 @@ import Customers from "./components/Customers";
 import CustomerDetails from "./components/CustomerDetails";
 import Contacts from "./components/Contacts";
 import { menuItems } from "./constants/navigation";
+import Activities from "./components/Activities";
 import { registerUser, loginUser, logoutUser, getCurrentUser, getDashboardData, createTask,updateTask   } from "./lib/api";
 import {
   BrowserRouter,
@@ -18,7 +19,6 @@ import {
 } from "react-router-dom";
 
 import {
-  LayoutDashboard,
   Users,
   UserRound,
   CheckSquare,
@@ -1077,6 +1077,14 @@ function App() {
             element={
               <ProtectedRoute>
                 <Contacts />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/activities"
+            element={
+              <ProtectedRoute>
+                <Activities />
               </ProtectedRoute>
             }
           />

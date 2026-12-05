@@ -4,6 +4,7 @@ import {
   UserRound,
   CheckSquare,
   BarChart3,
+  Activity,
 } from "lucide-react";
 
 export const menuItems = [
@@ -11,6 +12,7 @@ export const menuItems = [
   { label: "Leads", icon: Users, path: "/leads" },
   { label: "Customers", icon: UserRound, path: "/customers" },
   { label: "Contacts", icon: Users, path: "/contacts" },
+  { label: "Activities", icon: Activity, path: "/activities" },
   { label: "Tasks", icon: CheckSquare, path: "/tasks" },
   { label: "Reports", icon: BarChart3, path: "/reports" },
 ];

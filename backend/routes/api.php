@@ -58,4 +58,10 @@ Route::middleware('auth:sanctum')->group(function () {
     
     // Contact Management
     Route::apiResource('contacts', ContactController::class);
+
+    // Central Activity Management
+    Route::get('/activities', [ActivityController::class, 'allActivities']);
+    Route::post('/activities', [ActivityController::class, 'createActivity']);
+    Route::put('/activities/{id}', [ActivityController::class, 'updateActivity']);
+    Route::delete('/activities/{id}', [ActivityController::class, 'deleteActivity']);
 });

@@ -7,11 +7,8 @@ import {
   ArrowUpRight,
   Trash2,
   RefreshCw,
-  LayoutDashboard,
-  Users,
+
   UserRound,
-  CheckSquare,
-  BarChart3,
   Settings,
   Sparkles,
   MoreHorizontal,

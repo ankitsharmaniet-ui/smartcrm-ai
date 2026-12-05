@@ -10,11 +10,7 @@ import { menuItems } from "../constants/navigation";
 
 import {
   Sparkles,
-  LayoutDashboard,
   Users,
-  UserRound,
-  CheckSquare,
-  BarChart3,
   Settings,
   MoreHorizontal,
   X,
