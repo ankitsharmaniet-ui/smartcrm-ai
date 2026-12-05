@@ -2,12 +2,14 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Tasks from "./components/Tasks";
 import Leads from "./components/Leads";
+import Team from "./components/Team";
 import LeadDetails from "./components/LeadDetails";
 import Customers from "./components/Customers";
 import CustomerDetails from "./components/CustomerDetails";
 import Contacts from "./components/Contacts";
 import { menuItems } from "./constants/navigation";
 import Activities from "./components/Activities";
+
 import { registerUser, loginUser, logoutUser, getCurrentUser, getDashboardData, createTask,updateTask   } from "./lib/api";
 import {
   BrowserRouter,
@@ -1085,6 +1087,14 @@ function App() {
             element={
               <ProtectedRoute>
                 <Activities />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/team"
+            element={
+              <ProtectedRoute>
+                <Team />
               </ProtectedRoute>
             }
           />

@@ -1,10 +1,10 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
+import { menuItems } from "../constants/navigation";
 
 import {
-  ArrowUpRight, Trash2, RefreshCw, LayoutDashboard, Users,
-  UserRound, CheckSquare, BarChart3, Settings, Sparkles,
+  ArrowUpRight, Trash2, RefreshCw,  Users, Settings, Sparkles,
   MoreHorizontal, X, Menu, Search, Bell, LogOut, Pencil,
   Plus, ChevronLeft, ChevronRight, Star,
 } from "lucide-react";
@@ -281,14 +281,14 @@ function Contacts() {
     loadContacts(page, search, customerFilter);
   };
 
-  const menuItems = [
-    { label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
-    { label: "Leads", icon: Users, path: "/leads" },
-    { label: "Customers", icon: UserRound, path: "/customers" },
-    { label: "Contacts", icon: Users, path: "/contacts" },
-    { label: "Tasks", icon: CheckSquare, path: "/tasks" },
-    { label: "Reports", icon: BarChart3, path: "/reports" },
-  ];
+  // const menuItems = [
+  //   { label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
+  //   { label: "Leads", icon: Users, path: "/leads" },
+  //   { label: "Customers", icon: UserRound, path: "/customers" },
+  //   { label: "Contacts", icon: Users, path: "/contacts" },
+  //   { label: "Tasks", icon: CheckSquare, path: "/tasks" },
+  //   { label: "Reports", icon: BarChart3, path: "/reports" },
+  // ];
 
   return (
     <div className="app-layout">

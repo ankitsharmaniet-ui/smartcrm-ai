@@ -447,6 +447,7 @@ export interface TeamUser {
   id: number;
   name: string;
   email: string;
+  role: "owner" | "admin" | "manager" | "sales_rep";
 }
 
 export async function getUsers(token: string): Promise<{
@@ -469,6 +470,94 @@ export async function getUsers(token: string): Promise<{
   return result;
 }
 
+export interface TeamUserResponse {
+  status: boolean;
+  message: string;
+  data: TeamUser;
+}
+
+export interface TeamUsersResponse {
+  status: boolean;
+  data: TeamUser[];
+}
+
+export async function createUser(
+  token: string,
+  data: {
+    name: string;
+    email: string;
+    password: string;
+    role: string;
+  }
+): Promise<TeamUserResponse> {
+  const response = await fetch(`${API_URL}/users`, {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(data),
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Unable to create team member.");
+  }
+
+  return result;
+}
+
+export async function updateUser(
+  token: string,
+  id: number,
+  data: {
+    name: string;
+    email: string;
+    role: string;
+    password?: string;
+  }
+): Promise<TeamUserResponse> {
+  const response = await fetch(`${API_URL}/users/${id}`, {
+    method: "PUT",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(data),
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Unable to update team member.");
+  }
+
+  return result;
+}
+
+export async function deleteUser(
+  token: string,
+  id: number
+): Promise<{ status: boolean; message: string }> {
+  const response = await fetch(`${API_URL}/users/${id}`, {
+    method: "DELETE",
+    headers: {
+      Accept: "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Unable to delete team member.");
+  }
+
+  return result;
+}
 // ===============================
 // LEAD DETAILS & ACTIVITY APIs
 // ===============================

@@ -1,17 +1,13 @@
 
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { menuItems } from "../constants/navigation";
 
 import {
   Activity as ActivityIcon,
   ArrowUpRight,
   Trash2,
   RefreshCw,
-  LayoutDashboard,
-  Users,
-  UserRound,
-  CheckSquare,
-  BarChart3,
   Settings,
   Sparkles,
   MoreHorizontal,
@@ -453,15 +449,15 @@ function Activities() {
     );
   };
 
-  const menuItems = [
-    { label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
-    { label: "Leads", icon: Users, path: "/leads" },
-    { label: "Customers", icon: UserRound, path: "/customers" },
-    { label: "Contacts", icon: Users, path: "/contacts" },
-    { label: "Tasks", icon: CheckSquare, path: "/tasks" },
-    { label: "Activities", icon: ActivityIcon, path: "/activities" },
-    { label: "Reports", icon: BarChart3, path: "/reports" },
-  ];
+  // const menuItems = [
+  //   { label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
+  //   { label: "Leads", icon: Users, path: "/leads" },
+  //   { label: "Customers", icon: UserRound, path: "/customers" },
+  //   { label: "Contacts", icon: Users, path: "/contacts" },
+  //   { label: "Tasks", icon: CheckSquare, path: "/tasks" },
+  //   { label: "Activities", icon: ActivityIcon, path: "/activities" },
+  //   { label: "Reports", icon: BarChart3, path: "/reports" },
+  // ];
 
   const relationOptions =
     form.relation_type === "lead"
